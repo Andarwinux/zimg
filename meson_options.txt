@@ -1,0 +1,32 @@
+# Copyright (C) 2025 Rob Hall
+# SPDX-License-Identifier: MIT
+
+option('examples',
+       type: 'boolean',
+       value: false,
+       description: 'Compile example programs')
+
+option('testapp',
+       type: 'boolean',
+       value: false,
+       description: 'Compile the test application')
+
+option('unit_tests',
+       type: 'boolean',
+       value: false,
+       description: 'Compile unit tests (may result in slower code)')
+
+option('simd',
+       type: 'boolean',
+       value: true,
+       description: 'Enable SIMD code')
+
+option('stdlib',
+       type: 'string',
+       value: '',
+       description: 'C++ standard library for static linking (overrides automatic detection)')
+
+option('graphengine_api',
+       type: 'boolean',
+       value: false,
+       description: 'Enable the zimg graphengine API (experimental)')
