@@ -15,8 +15,7 @@ std::unique_ptr<graphengine::Filter> create_resize_impl_h_arm(const FilterContex
 	if (cpu_is_autodetect(cpu)) {
 		ret = create_resize_impl_h_neon(context, height, type, depth);
 	} else {
-		if (!ret && cpu >= CPUClass::ARM_NEON)
-			ret = create_resize_impl_h_neon(context, height, type, depth);
+			return create_resize_impl_h_neon(context, height, type, depth);
 	}
 
 	return ret;
@@ -30,8 +29,7 @@ std::unique_ptr<graphengine::Filter> create_resize_impl_v_arm(const FilterContex
 	if (cpu_is_autodetect(cpu)) {
 		ret = create_resize_impl_v_neon(context, width, type, depth);
 	} else {
-		if (!ret && cpu >= CPUClass::ARM_NEON)
-			ret = create_resize_impl_v_neon(context, width, type, depth);
+			return create_resize_impl_v_neon(context, width, type, depth);
 	}
 
 	return ret;

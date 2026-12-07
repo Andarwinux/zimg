@@ -43,8 +43,7 @@ dither_convert_func select_ordered_dither_func_arm(const PixelFormat &pixel_in, 
 	if (cpu_is_autodetect(cpu)) {
 		func = select_ordered_dither_func_neon(pixel_in.type, pixel_out.type);
 	} else {
-		if (!func && cpu >= CPUClass::ARM_NEON)
-			func = select_ordered_dither_func_neon(pixel_in.type, pixel_out.type);
+			return select_ordered_dither_func_neon(pixel_in.type, pixel_out.type);
 	}
 
 	return func;
@@ -60,8 +59,7 @@ std::unique_ptr<graphengine::Filter> create_error_diffusion_arm(unsigned width, 
 	if (cpu_is_autodetect(cpu)) {
 		ret = create_error_diffusion_neon(width, height, pixel_in, pixel_out);
 	} else {
-		if (!ret && cpu >= CPUClass::ARM_NEON)
-			ret = create_error_diffusion_neon(width, height, pixel_in, pixel_out);
+			return create_error_diffusion_neon(width, height, pixel_in, pixel_out);
 	}
 
 	return ret;

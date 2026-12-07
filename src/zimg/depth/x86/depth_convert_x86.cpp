@@ -84,10 +84,10 @@ left_shift_func select_left_shift_func_x86(PixelType pixel_in, PixelType pixel_o
 		if (!func && caps.avx2)
 			func = select_left_shift_func_avx2(pixel_in, pixel_out);
 	} else {
-		if (!func && cpu >= CPUClass::X86_AVX512)
-			func = select_left_shift_func_avx512(pixel_in, pixel_out);
-		if (!func && cpu >= CPUClass::X86_AVX2)
-			func = select_left_shift_func_avx2(pixel_in, pixel_out);
+		#if defined(__AVX512BW__)
+			return select_left_shift_func_avx512(pixel_in, pixel_out);
+		#endif
+			return select_left_shift_func_avx2(pixel_in, pixel_out);
 	}
 
 	return func;
@@ -104,10 +104,10 @@ depth_convert_func select_depth_convert_func_x86(const PixelFormat &pixel_in, co
 		if (!func && caps.avx2 && caps.fma)
 			func = select_depth_convert_func_avx2(pixel_in.type, pixel_out.type);
 	} else {
-		if (!func && cpu >= CPUClass::X86_AVX512)
-			func = select_depth_convert_func_avx512(pixel_in.type, pixel_out.type);
-		if (!func && cpu >= CPUClass::X86_AVX2)
-			func = select_depth_convert_func_avx2(pixel_in.type, pixel_out.type);
+		#if defined(__AVX512BW__)
+			return select_depth_convert_func_avx512(pixel_in.type, pixel_out.type);
+		#endif
+			return select_depth_convert_func_avx2(pixel_in.type, pixel_out.type);
 	}
 
 	return func;

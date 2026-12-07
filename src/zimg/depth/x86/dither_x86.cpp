@@ -68,10 +68,10 @@ dither_convert_func select_ordered_dither_func_x86(const PixelFormat &pixel_in, 
 		if (!func && caps.avx2 && caps.fma)
 			func = select_ordered_dither_func_avx2(pixel_in.type, pixel_out.type);
 	} else {
-		if (!func && cpu >= CPUClass::X86_AVX512)
-			func = select_ordered_dither_func_avx512(pixel_in.type, pixel_out.type);
-		if (!func && cpu >= CPUClass::X86_AVX2)
-			func = select_ordered_dither_func_avx2(pixel_in.type, pixel_out.type);
+		#if defined(__AVX512BW__)
+			return select_ordered_dither_func_avx512(pixel_in.type, pixel_out.type);
+		#endif
+			return select_ordered_dither_func_avx2(pixel_in.type, pixel_out.type);
 	}
 
 	return func;
@@ -86,8 +86,7 @@ std::unique_ptr<graphengine::Filter> create_error_diffusion_x86(unsigned width, 
 		if (!ret && caps.avx2 && caps.f16c && caps.fma)
 			ret = create_error_diffusion_avx2(width, height, pixel_in, pixel_out);
 	} else {
-		if (!ret && cpu >= CPUClass::X86_AVX2)
-			ret = create_error_diffusion_avx2(width, height, pixel_in, pixel_out);
+			return create_error_diffusion_avx2(width, height, pixel_in, pixel_out);
 	}
 
 	return ret;

@@ -19,10 +19,10 @@ std::unique_ptr<Operation> create_matrix_operation_x86(const Matrix3x3 &m, CPUCl
 		if (!ret && caps.avx2 && caps.fma)
 			ret = create_matrix_operation_avx2(m);
 	} else {
-		if (!ret && cpu >= CPUClass::X86_AVX512)
-			ret = create_matrix_operation_avx512(m);
-		if (!ret && cpu >= CPUClass::X86_AVX2)
-			ret = create_matrix_operation_avx2(m);
+		#if defined(__AVX512BW__)
+			return create_matrix_operation_avx512(m);
+		#endif
+			return create_matrix_operation_avx2(m);
 	}
 
 	return ret;
@@ -39,10 +39,10 @@ std::unique_ptr<Operation> create_gamma_operation_x86(const TransferFunction &tr
 		if (!ret && caps.avx2 && caps.f16c && caps.fma)
 			ret = create_gamma_operation_avx2(transfer, params);
 	} else {
-		if (!ret && cpu >= CPUClass::X86_AVX512)
-			ret = create_gamma_operation_avx512(transfer, params);
-		if (!ret && cpu >= CPUClass::X86_AVX2)
-			ret = create_gamma_operation_avx2(transfer, params);
+		#if defined(__AVX512BW__)
+			return create_gamma_operation_avx512(transfer, params);
+		#endif
+			return create_gamma_operation_avx2(transfer, params);
 	}
 
 	return ret;
@@ -59,10 +59,10 @@ std::unique_ptr<Operation> create_inverse_gamma_operation_x86(const TransferFunc
 		if (!ret && caps.avx2 && caps.fma)
 			ret = create_inverse_gamma_operation_avx2(transfer, params);
 	} else {
-		if (!ret && cpu >= CPUClass::X86_AVX512)
-			ret = create_inverse_gamma_operation_avx512(transfer, params);
-		if (!ret && cpu >= CPUClass::X86_AVX2)
-			ret = create_inverse_gamma_operation_avx2(transfer, params);
+		#if defined(__AVX512BW__)
+			return create_inverse_gamma_operation_avx512(transfer, params);
+		#endif
+			return create_inverse_gamma_operation_avx2(transfer, params);
 	}
 
 	return ret;

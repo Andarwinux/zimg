@@ -52,8 +52,7 @@ left_shift_func select_left_shift_func_arm(PixelType pixel_in, PixelType pixel_o
 	if (cpu_is_autodetect(cpu)) {
 		func = select_left_shift_func_neon(pixel_in, pixel_out);
 	} else {
-		if (!func && cpu >= CPUClass::ARM_NEON)
-			func = select_left_shift_func_neon(pixel_in, pixel_out);
+			return select_left_shift_func_neon(pixel_in, pixel_out);
 	}
 
 	return func;
@@ -67,8 +66,7 @@ depth_convert_func select_depth_convert_func_arm(const PixelFormat &format_in, c
 	if (cpu_is_autodetect(cpu)) {
 		func = select_depth_convert_func_neon(format_in.type, format_out.type);
 	} else {
-		if (!func && cpu >= CPUClass::ARM_NEON)
-			func = select_depth_convert_func_neon(format_in.type, format_out.type);
+			return select_depth_convert_func_neon(format_in.type, format_out.type);
 	}
 
 	return func;
