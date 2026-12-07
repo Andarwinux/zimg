@@ -72,7 +72,7 @@ struct X86CacheHierarchy {
  *
  * @return capabilities
  */
-X86Capabilities query_x86_capabilities() noexcept;
+[[clang::always_inline]] X86Capabilities query_x86_capabilities() noexcept;
 
 /**
  * Get the cache topology of the current CPU.

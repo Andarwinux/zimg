@@ -393,8 +393,42 @@ bool is_xeon() noexcept
 
 X86Capabilities query_x86_capabilities() noexcept
 {
-	static const X86Capabilities caps = do_query_x86_capabilities();
-	return caps;
+    X86Capabilities caps = { 0 };
+    caps.sse             = 1;
+    caps.sse2            = 1;
+    caps.sse3            = 1;
+    caps.ssse3           = 1;
+    caps.fma             = 1;
+    caps.sse41           = 1;
+    caps.sse42           = 1;
+    caps.avx             = 1;
+    caps.f16c            = 1;
+    caps.avx2            = 1;
+    #if defined(__AVX512BW__)
+    caps.avx512f         = 1;
+    caps.avx512dq        = 1;
+    caps.avx512cd        = 1;
+    caps.avx512bw        = 1;
+    caps.avx512vl        = 1;
+    #endif
+    #if defined(__AVX512VBMI2__)
+    caps.avx512ifma      = 1;
+    caps.avx512vbmi      = 1;
+    caps.avx512vbmi2     = 1;
+    caps.avx512vnni      = 1;
+    caps.avx512bitalg    = 1;
+    caps.avx512vpopcntdq = 1;
+    #endif
+    #if defined(__AVX512FP16__)
+    caps.avx512fp16      = 1;
+    #endif
+    #if defined(__AVXVNNI__)
+    caps.avxvnni         = 1;
+    #endif
+    #if defined(__AVX512BF16__)
+    caps.avx512bf16      = 1;
+    #endif
+    return caps;
 }
 
 X86CacheHierarchy query_x86_cache_hierarchy() noexcept
@@ -421,6 +455,7 @@ unsigned long cpu_cache_per_thread_x86() noexcept
 
 bool cpu_has_fast_f16_x86(CPUClass cpu) noexcept
 {
+	return true;
 	if (cpu_is_autodetect(cpu)) {
 		// Transparent F16C support is only implemented in AVX2+FMA code paths.
 		// Excavator and Zen1 are also excluded, because of long instruction latency.

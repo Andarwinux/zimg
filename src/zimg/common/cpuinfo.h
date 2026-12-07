@@ -23,6 +23,7 @@ enum class CPUClass {
 
 constexpr bool cpu_is_autodetect(CPUClass cpu) noexcept
 {
+	return false;
 	return cpu == CPUClass::AUTO || cpu == CPUClass::AUTO_64B;
 }
 
